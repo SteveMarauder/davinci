@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Da Vinci｜Learn & Fly</title>
+  <style>
+    :root {
+      --ivory: #f4f1ea;
+      --mist: #e7ecf1;
+      --bronze: #a67845;
+      --gold: #d6aa62;
+      --sky: #78bfe7;
+      --blue: #264f73;
+      --navy: #10243a;
+      --ink: #1f2933;
+      --muted: #64748b;
+      --white-glass: rgba(255, 255, 255, 0.68);
+      --hero-image: url('./da-vinci-hero.png');
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 5%, rgba(255, 255, 255, 0.95), transparent 26%),
+        radial-gradient(circle at 80% 8%, rgba(120, 191, 231, 0.28), transparent 28%),
+        linear-gradient(180deg, var(--ivory), var(--mist) 48%, var(--ivory));
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold);
+      box-shadow: 0 18px 38px rgba(16, 36, 58, 0.18);
+      font-size: 18px;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--navy);
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: var(--bronze);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .nav-links a:hover {
+      color: var(--bronze);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 800;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+      box-shadow: 0 22px 44px rgba(16, 36, 58, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(166, 120, 69, 0.36);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--navy);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background-image: var(--hero-image);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(244, 241, 234, 0.98), rgba(244, 241, 234, 0.74) 43%, rgba(16, 36, 58, 0.06) 72%),
+        linear-gradient(0deg, rgba(16, 36, 58, 0.28), transparent 35%, rgba(255, 255, 255, 0.08));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -8%;
+      top: 14%;
+      width: 560px;
+      height: 560px;
+      background: rgba(120, 191, 231, 0.22);
+      border-radius: 999px;
+      filter: blur(90px);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 70px;
+    }
+
+    .hero-card {
+      max-width: 700px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 30px 70px rgba(16, 36, 58, 0.14);
+      backdrop-filter: blur(12px);
+      padding: 42px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      border: 1px solid rgba(214, 170, 98, 0.42);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      padding: 8px 15px;
+      color: var(--navy);
+      font-size: 14px;
+      box-shadow: 0 12px 30px rgba(16, 36, 58, 0.08);
+    }
+
+    .kicker {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.52em;
+      color: var(--bronze);
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 8vw, 108px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    h1 span {
+      color: var(--bronze);
+    }
+
+    .hero-lead {
+      margin-top: 30px;
+      max-width: 640px;
+      color: #334155;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.85;
+    }
+
+    .hero-copy {
+      margin-top: 14px;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.34em;
+      color: var(--bronze);
+    }
+
+    h2 {
+      margin-top: 14px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .section-heading p {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid rgba(255, 255, 255, 0.64);
+      border-radius: 28px;
+      background: var(--white-glass);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.06);
+      backdrop-filter: blur(16px);
+      padding: 28px;
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 22px;
+      box-shadow: 0 16px 36px rgba(16, 36, 58, 0.16);
+    }
+
+    .card h3 {
+      margin-top: 22px;
+      font-size: 21px;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .soft-section {
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background: rgba(120, 191, 231, 0.22);
+      filter: blur(20px);
+    }
+
+    .step-label {
+      color: var(--bronze);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-top: 22px;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-weight: 900;
+      box-shadow: inset 0 0 0 1px rgba(16, 36, 58, 0.06);
+    }
+
+    .rules-table {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .rule-row,
+    .rule-head {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 1.7fr;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 28px;
+    }
+
+    .rule-head {
+      background: var(--navy);
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .rule-row + .rule-row {
+      border-top: 1px solid rgba(16, 36, 58, 0.1);
+    }
+
+    .rule-action {
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    .point {
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(214, 170, 98, 0.2);
+      padding: 7px 15px;
+      color: #8a5b24;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .rule-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .prize-section {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background: var(--navy);
+    }
+
+    .prize-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--hero-image);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.24;
+    }
+
+    .prize-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(16, 36, 58, 0.98), rgba(38, 79, 115, 0.92), rgba(16, 36, 58, 0.98));
+    }
+
+    .prize-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .prize-section h2,
+    .prize-section .section-heading p {
+      color: white;
+    }
+
+    .prize-section .section-heading p {
+      opacity: 0.72;
+    }
+
+    .prize-card {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .prize-card.featured {
+      border-color: rgba(214, 170, 98, 0.62);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .prize-card .tag {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .prize-card h3 {
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .prize-card.featured h3 {
+      font-size: clamp(38px, 4vw, 54px);
+    }
+
+    .prize-card p {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 16px;
+    }
+
+    .wall-card .avatar {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: white;
+      font-weight: 900;
+    }
+
+    .wall-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .topic {
+      color: var(--bronze);
+      font-size: 14px;
+    }
+
+    .progress {
+      height: 7px;
+      margin-top: 22px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .progress span {
+      display: block;
+      width: 76%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.68);
+      padding: 24px;
+    }
+
+    .timeline-time {
+      color: var(--bronze);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+
+    details {
+      border: 1px solid rgba(255, 255, 255, 0.64);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    details + details {
+      margin-top: 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 26px;
+      color: var(--navy);
+      font-weight: 850;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "⌄";
+      color: var(--bronze);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    details p {
+      border-top: 1px solid rgba(16, 36, 58, 0.1);
+      padding: 18px 26px 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .final-cta {
+      padding-top: 32px;
+    }
+
+    .final-box {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      border-radius: 38px;
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.1);
+      backdrop-filter: blur(16px);
+    }
+
+    .final-image {
+      min-height: 360px;
+      background-image: linear-gradient(90deg, rgba(16, 36, 58, 0.5), transparent), var(--hero-image);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .final-content {
+      padding: 56px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(16, 36, 58, 0.1);
+      padding: 32px 20px;
+      color: #64748b;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.62);
+      }
+
+      .grid-4,
+      .grid-3,
+      .timeline-grid,
+      .final-box {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .rule-row,
+      .rule-head {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav-inner {
+        height: 68px;
+      }
+
+      .brand-title {
+        font-size: 11px;
+      }
+
+      .brand-subtitle {
+        font-size: 10px;
+      }
+
+      .nav .btn {
+        display: none;
+      }
+
+      .hero {
+        background-position: 62% center;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(244, 241, 234, 0.96), rgba(244, 241, 234, 0.78), rgba(16, 36, 58, 0.08)),
+          linear-gradient(0deg, rgba(16, 36, 58, 0.32), transparent 40%);
+      }
+
+      .hero-card {
+        padding: 26px;
+        border-radius: 26px;
+      }
+
+      h1 {
+        font-size: 58px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .grid-4,
+      .grid-3,
+      .timeline-grid,
+      .final-box {
+        grid-template-columns: 1fr;
+      }
+
+      .final-content {
+        padding: 30px;
+      }
+
+      .rule-head {
+        display: none;
+      }
+
+      .rule-row {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">✦</span>
+        <span>
+          <span class="brand-title">PROJECT DA VINCI</span>
+          <span class="brand-subtitle">LEARN & FLY</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#spirit">活動精神</a>
+        <a href="#steps">參加方式</a>
+        <a href="#rules">點數規則</a>
+        <a href="#prizes">獎項</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-primary" href="#submit">上傳成果</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-card">
+        <div class="eyebrow-pill">✦ 以達文西飛行精神，啟動公司的自主學習航程</div>
+        <p class="kicker">Project Da Vinci</p>
+        <h1>Learn <span>&</span> Fly</h1>
+        <p class="hero-lead">每一次學習，都是一次起飛的準備。從取得證照、完成課程，到分享知識與實作成果，每一份學習證明都代表著你主動前進的軌跡。</p>
+        <p class="hero-copy">這次，我們以達文西追尋飛行的精神為靈感，邀請每一位夥伴將自己的學習成果化為飛翔的力量。上傳你的學習證明、分享你的知識經驗、累積專屬點數，讓自主學習不只是個人的成長，也成為彼此啟發、共同前進的動能。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#submit">立即上傳學習證明</a>
+          <a class="btn btn-secondary" href="#rules">查看活動辦法</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="spirit">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Spirit</p>
+        <h2>讓知識成為飛翔的力量</h2>
+        <p>自主學習是一張由自己畫下的飛行圖紙；當知識被分享、被討論、被共同實作，它就能成為推動團隊前進的升力。</p>
+      </div>
+      <div class="grid-4">
+        <article class="card"><div class="icon">▣</div><h3>自主學習</h3><p>鼓勵同仁主動學習新技能、取得證照或完成課程。</p></article>
+        <article class="card"><div class="icon">◇</div><h3>知識分享</h3><p>分享學習心得、方法與成果，讓知識在組織內流動。</p></article>
+        <article class="card"><div class="icon">◎</div><h3>共學合作</h3><p>透過討論、交流與共同創作，讓學習變成團隊動能。</p></article>
+        <article class="card"><div class="icon">✦</div><h3>累積點數</h3><p>透過上傳證明與分享成果獲得點數，進一步參與抽獎。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="soft-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">How to Join</p>
+        <h2>從學習到起飛的 4 個步驟</h2>
+      </div>
+      <div class="grid-4">
+        <article class="card step-card"><p class="step-label">Step 1</p><div class="step-number">1</div><h3>完成學習</h3><p>完成課程、取得證照、參加講座，或完成其他學習活動。</p></article>
+        <article class="card step-card"><p class="step-label">Step 2</p><div class="step-number">2</div><h3>上傳證明</h3><p>上傳證照、課程完成證明、學習紀錄或分享成果。</p></article>
+        <article class="card step-card"><p class="step-label">Step 3</p><div class="step-number">3</div><h3>累積點數</h3><p>依照活動規則獲得對應點數，建立自己的學習航程。</p></article>
+        <article class="card step-card"><p class="step-label">Step 4</p><div class="step-number">4</div><h3>參加抽獎</h3><p>累積點數後即可獲得抽獎機會，挑戰最大獎：機票。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Points</p>
+        <h2>點數規則</h2>
+        <p>每一份學習成果都值得被看見。用點數記錄你主動前進的軌跡，也累積抽獎起飛的機會。</p>
+      </div>
+      <div class="card rules-table">
+        <div class="rule-head"><span>學習行為</span><span>可獲得點數</span><span>說明</span></div>
+        <div class="rule-row"><div class="rule-action">上傳外部課程完成證明</div><div class="point">10 點</div><div class="rule-desc">Coursera、Udemy、LinkedIn Learning 等</div></div>
+        <div class="rule-row"><div class="rule-action">上傳專業證照</div><div class="point">30 點</div><div class="rule-desc">語言、數據、管理、專業技術證照</div></div>
+        <div class="rule-row"><div class="rule-action">分享學習心得</div><div class="point">20 點</div><div class="rule-desc">內部文章、簡報、短講、社群貼文</div></div>
+        <div class="rule-row"><div class="rule-action">舉辦知識分享</div><div class="point">50 點</div><div class="rule-desc">內部講座、讀書會、工作坊</div></div>
+        <div class="rule-row"><div class="rule-action">團隊共學成果</div><div class="point">80 點</div><div class="rule-desc">小組共同完成學習成果或專案</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prizes" class="prize-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Rewards</p>
+        <h2>把學習成果，轉化為下一趟旅程</h2>
+        <p>最大獎以機票作為象徵：學習不是停留原地，而是讓自己有能力飛向更遠的地方。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card prize-card featured"><p class="tag">Grand Prize</p><h3>飛向世界大獎</h3><p>最大獎：機票／旅遊相關獎項，讓學習成果化作真正起飛的旅程。</p></article>
+        <article class="card prize-card"><p class="tag">Learning Booster</p><h3>學習加速獎</h3><p>課程補助、書籍禮券、學習平台點數，繼續為下一段航程補充燃料。</p></article>
+        <article class="card prize-card"><p class="tag">Sharing Star</p><h3>知識分享獎</h3><p>表揚最積極分享知識的同仁，讓好方法與好成果被更多人看見。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="wall">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Learning Wall</p>
+        <h2>學習成果牆</h2>
+        <p>看見彼此的學習路徑，也讓自己的經驗成為下一位夥伴的靈感。</p>
+      </div>
+      <div class="grid-4">
+        <article class="card wall-card"><div class="wall-head"><div class="avatar">A</div><div><h3>Amy</h3><p class="topic">Power BI 課程</p></div></div><p>學會建立互動式儀表板</p><div class="progress"><span></span></div></article>
+        <article class="card wall-card"><div class="wall-head"><div class="avatar">B</div><div><h3>Ben</h3><p class="topic">日文檢定</p></div></div><p>分享語言學習方法</p><div class="progress"><span></span></div></article>
+        <article class="card wall-card"><div class="wall-head"><div class="avatar">C</div><div><h3>Chris</h3><p class="topic">專案管理證照</p></div></div><p>分享考照準備流程</p><div class="progress"><span></span></div></article>
+        <article class="card wall-card"><div class="wall-head"><div class="avatar">D</div><div><h3>Dana</h3><p class="topic">AI 工具應用</p></div></div><p>整理工作效率提升技巧</p><div class="progress"><span></span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" class="soft-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Timeline</p>
+        <h2>活動時程</h2>
+      </div>
+      <div class="card">
+        <div class="timeline-grid">
+          <div class="timeline-item"><p class="timeline-time">2026 / XX / XX</p><h3>活動開始</h3><p>開放上傳學習證明</p></div>
+          <div class="timeline-item"><p class="timeline-time">2026 / XX / XX - XX / XX</p><h3>點數累積期間</h3><p>完成學習並累積點數</p></div>
+          <div class="timeline-item"><p class="timeline-time">2026 / XX / XX</p><h3>抽獎資格確認</h3><p>統計點數與抽獎名單</p></div>
+          <div class="timeline-item"><p class="timeline-time">2026 / XX / XX</p><h3>得獎公布</h3><p>公布中獎名單</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>常見問題</h2>
+      </div>
+      <details open><summary>哪些學習證明可以上傳？</summary><p>可上傳外部課程完成證明、專業證照、講座參與紀錄、學習筆記、內部知識分享成果，或其他能證明學習行動的資料。</p></details>
+      <details><summary>點數如何計算？</summary><p>依照不同學習行為給予對應點數，例如課程完成證明、專業證照、心得分享、知識分享活動與團隊共學成果皆有不同點數。</p></details>
+      <details><summary>可以重複上傳嗎？</summary><p>可以，但相同內容或相同證明原則上不重複計分。不同課程、不同證照或不同分享成果可分別認列。</p></details>
+      <details><summary>抽獎資格如何取得？</summary><p>完成學習行動並獲得點數後，即可依活動規則取得抽獎機會。點數越高，代表投入越多，也可能獲得更多抽獎機會。</p></details>
+      <details><summary>最大獎是什麼？</summary><p>最大獎為機票／旅遊相關獎項，象徵將學習成果轉化為飛向更遠地方的力量。</p></details>
+      <details><summary>有問題要找誰？</summary><p>可洽詢活動窗口或人資／學習發展團隊，確認上傳方式、點數規則與抽獎資格。</p></details>
+    </div>
+  </section>
+
+  <section id="submit" class="final-cta">
+    <div class="container">
+      <div class="final-box">
+        <div class="final-image" aria-hidden="true"></div>
+        <div class="final-content">
+          <p class="eyebrow">Final Call</p>
+          <h2>知識不是被收藏，而是被分享、共創，最後飛向更遠的地方。</h2>
+          <p class="hero-copy">現在就把你的學習成果放上飛行圖紙，讓每一份證明、每一次分享、每一段共學，都成為 Project Da Vinci 的升力。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#submit">立即上傳學習成果</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Project Da Vinci｜Learn & Fly · Internal Learning Campaign Landing Page</footer>
+</body>
+</html>
